@@ -1,7 +1,6 @@
 import os
 
-from dotenv import load_dotenv
-
+import messages
 from database import (
     create_application, get_all_applications,
     get_application_by_application_id, get_application_by_user_id,
@@ -11,7 +10,6 @@ from keyboard import (
     admin_keyboard, change_status_keyboard, main_keyboard,
     wait_confirmation_keyboard
 )
-import messages
 from states import (
     admin_dialog_states, admin_selected_application, user_dialog_states,
     start_dates, end_dates, reasons_and_all_pages
@@ -20,8 +18,6 @@ from utils import (
     create_list_applications, format_application, get_username, send_message
 )
 
-
-load_dotenv()
 
 ADMIN_IDS = [
     int(admin_id)

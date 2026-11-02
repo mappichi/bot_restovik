@@ -2,17 +2,19 @@ import logging
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
 import vk_api
+from dotenv import load_dotenv
 from vk_api.longpoll import VkLongPoll, VkEventType
 
-from handlers import handle_all_messages
 from messages import LONGPOLL_STARTED, TOKEN_NOT_FOUND
 
 
 load_dotenv()
-
 TOKEN = os.getenv('TOKEN')
+
+from handlers import handle_all_messages
+
+
 LOG_FILE = Path(__file__).with_suffix('.log')
 logger = logging.getLogger(__name__)
 
