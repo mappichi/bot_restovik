@@ -1,10 +1,12 @@
 import os
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
+load_dotenv()
 
-DATABASE_URI = os.getenv('DATABASE_URI')
+DATABASE_URI = os.getenv('DATABASE_URI', '')
 ENGINE = create_engine(DATABASE_URI)
 SESSION = sessionmaker(bind=ENGINE, expire_on_commit=False)
 
