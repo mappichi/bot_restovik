@@ -4,11 +4,11 @@
 
 ## Стек технологий:
 
-– Python 3.12;
-– vk_api 11.10.1;
-– SQLAlchemy 2.1.4;
-– SQLite;
-– alembic 1.20
+- Python 3.12
+- vk_api 11.10.1
+- SQLAlchemy 2.1.4
+- SQLite
+- alembic 1.20
 
 ## Как запустить проект:
 
