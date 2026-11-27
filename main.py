@@ -12,7 +12,7 @@ from messages import LONGPOLL_STARTED, TOKEN_NOT_FOUND
 load_dotenv()
 TOKEN = os.getenv('TOKEN')
 
-from handlers import handle_all_messages
+from handlers import handle_all_messages  # noqa: E402
 
 
 LOG_FILE = Path(__file__).with_suffix('.log')

@@ -1,4 +1,7 @@
+import logging
 import os
+
+import vk_api
 
 import messages
 from database import (
@@ -29,6 +32,7 @@ MEMBER_IDS = [
     for member_id in os.getenv('MEMBER_IDS', '').split(',')
     if member_id
 ]
+logger = logging.getLogger(__name__)
 
 
 def handle_all_messages(event, vk_bot):
@@ -76,11 +80,6 @@ def handle_user_dialog_state(dialog_state, vk_bot, user_id, message):
             end_date=end_date,
             reasons_and_pages=reasons_and_pages
         )
-        notify_admins_about_application(
-            vk_bot,
-            user_id,
-            application
-        )
         user_dialog_states[user_id] = None
         send_message(
             vk_bot,
@@ -91,6 +90,11 @@ def handle_user_dialog_state(dialog_state, vk_bot, user_id, message):
                 reasons_and_pages=reasons_and_pages
             ),
             main_keyboard()
+        )
+        notify_admins_about_application(
+            vk_bot,
+            user_id,
+            application
         )
     if reply_text is not None:
         send_message(vk_bot, user_id, reply_text)
@@ -154,16 +158,23 @@ def handle_admin_dialog_state(dialog_state, vk_bot, admin_id, message):
 
 def notify_admins_about_application(vk_bot, user_id, application):
     for admin_id in ADMIN_IDS:
-        send_message(
-            vk_bot,
-            admin_id,
-            messages.NEW_APPLICATION_NOTIFY.format(
-                username=get_username(vk_bot, user_id),
-                start_date=application.start_date,
-                end_date=application.end_date,
-                reasons_and_pages=application.reasons_and_pages
+        try:
+            send_message(
+                vk_bot,
+                admin_id,
+                messages.NEW_APPLICATION_NOTIFY.format(
+                    username=get_username(vk_bot, user_id),
+                    start_date=application.start_date,
+                    end_date=application.end_date,
+                    reasons_and_pages=application.reasons_and_pages
+                )
             )
-        )
+        except vk_api.exceptions.ApiError as error:
+            if error.code == 901:
+                logger.warning(
+                    messages.NOTIFY_ADMIN_ERROR.format(admin_id=admin_id)
+                )
+                continue
 
 
 def handle_user_message(vk_bot, user_id, message):
